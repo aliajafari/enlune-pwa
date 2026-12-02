@@ -1,0 +1,207 @@
+name: Deploy
+
+# Ships the web app to the VPS, next to the API (backend repo: docs/operations/deploy-server.md).
+# - push to main, after CI passes there -> staging    (https://staging-pwa.enlune.app/)
+# - push a tag vX.Y.Z                     -> production (https://pwa.enlune.app/)
+# - manual run: deploy an existing image tag, or show status
+# Each build pushes ghcr.io/aliajafari/enlune-pwa:sha-<commit> (and :vX.Y.Z for tags).
+# The server is reached as "deployer", whose key can only run the commands allowed by
+# ci-gate (here: pwa <env> <tag>, pwa-status <env>). Needs the repository secret
+# DEPLOY_SSH_KEY (same key as the backend); without it the job logs a notice and stops.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options: [deploy, status]
+        default: status
+      environment:
+        description: Target
+        type: choice
+        options: [staging, production]
+        default: staging
+      tag:
+        description: 'Image tag for "deploy" (an existing one, e.g. v0.1.0 or sha-0123abcd4567)'
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  DEPLOY_HOST: 185.194.191.213
+  IMAGE: ghcr.io/aliajafari/enlune-pwa
+
+jobs:
+  plan:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    outputs:
+      environment: ${{ steps.plan.outputs.environment }}
+      action: ${{ steps.plan.outputs.action }}
+      build: ${{ steps.plan.outputs.build }}
+      sha: ${{ steps.plan.outputs.sha }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          IN_ACTION: ${{ github.event.inputs.action }}
+          IN_ENV: ${{ github.event.inputs.environment }}
+          IN_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          set -eu
+          case "$EVENT" in
+            workflow_run)
+              sha=$RUN_SHA
+              echo "environment=staging" >> "$GITHUB_OUTPUT"
+              echo "action=deploy" >> "$GITHUB_OUTPUT"
+              echo "build=true" >> "$GITHUB_OUTPUT"
+              echo "tag=sha-${sha:0:12}" >> "$GITHUB_OUTPUT" ;;
+            push)
+              sha=$GITHUB_SHA
+              echo "environment=production" >> "$GITHUB_OUTPUT"
+              echo "action=deploy" >> "$GITHUB_OUTPUT"
+              echo "build=true" >> "$GITHUB_OUTPUT"
+              echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT" ;;
+            workflow_dispatch)
+              sha=$GITHUB_SHA
+              if [ "$IN_ACTION" = deploy ] && ! [[ "$IN_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+                echo "::error::deploy needs an existing image tag such as v1.2.3"; exit 1
+              fi
+              echo "environment=$IN_ENV" >> "$GITHUB_OUTPUT"
+              echo "action=$IN_ACTION" >> "$GITHUB_OUTPUT"
+              echo "build=false" >> "$GITHUB_OUTPUT"
+              echo "tag=$IN_TAG" >> "$GITHUB_OUTPUT" ;;
+          esac
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image tags
+        id: tags
+        env:
+          SHA: ${{ needs.plan.outputs.sha }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          {
+            echo "list<<EOF"
+            echo "$IMAGE:sha-${SHA:0:12}"
+            if [ "$TAG" != "sha-${SHA:0:12}" ]; then echo "$IMAGE:$TAG"; fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.tags.outputs.list }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ needs.plan.outputs.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: ${{ needs.plan.outputs.environment }}
+      url: ${{ needs.plan.outputs.environment == 'production' && 'https://pwa.enlune.app/' || 'https://staging-pwa.enlune.app/' }}
+    concurrency:
+      group: pwa-deploy-${{ needs.plan.outputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy
+      - name: Check configuration
+        id: config
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ] || ! grep -q "^$DEPLOY_HOST " deploy/known_hosts 2>/dev/null; then
+            echo "::notice::DEPLOY_SSH_KEY or deploy/known_hosts is missing; skipping deploy."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          cp deploy/known_hosts ~/.ssh/known_hosts
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+      - name: Run on server
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          ACTION: ${{ needs.plan.outputs.action }}
+          TARGET: ${{ needs.plan.outputs.environment }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          case "$ACTION" in
+            deploy) cmd="pwa $TARGET $TAG" ;;
+            *) cmd="pwa-status $TARGET" ;;
+          esac
+          ssh_run() {
+            ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 "deployer@$DEPLOY_HOST" "$1"
+          }
+          # The short-lived GITHUB_TOKEN goes over stdin so the server can pull from GHCR.
+          if printf '%s' "$GHCR_TOKEN" | ssh_run "$cmd" 2>&1 | tee /tmp/out.txt; then
+            status=ok
+          else
+            status=failed
+          fi
+          ssh_run "pwa-status $TARGET" < /dev/null > /tmp/status.txt 2>&1 || true
+          cat /tmp/status.txt
+          # Annotations: readable from the check run without the log.
+          echo "::notice title=$ACTION $TARGET $TAG: $status::$(tail -n 12 /tmp/out.txt | tr '\n' '|' | sed 's/%/%25/g')"
+          echo "::notice title=status $TARGET::$(tr '\n' '|' < /tmp/status.txt | sed 's/%/%25/g')"
+          [ "$status" = ok ]
+      - name: Public health check
+        if: steps.config.outputs.enabled == 'true' && needs.plan.outputs.action != 'status'
+        env:
+          TARGET: ${{ needs.plan.outputs.environment }}
+        run: |
+          host=$([ "$TARGET" = production ] && echo pwa.enlune.app || echo staging-pwa.enlune.app)
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$host/" || true)
+            api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$host/api/v1/health" || true)
+            if [ "$code" = 200 ]; then
+              echo "https://$host/ answers 200, API $api"
+              echo "::notice title=public $host::app 200, api $api"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::https://$host/ did not answer 200 (got $code): check DNS for $host and the pwa container"

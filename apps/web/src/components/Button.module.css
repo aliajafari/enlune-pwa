@@ -1,0 +1,56 @@
+.button {
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.primary {
+  background: var(--c-rose-soft);
+  color: var(--c-rose-text);
+}
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--c-rose-soft) 88%, var(--c-rose-mid));
+}
+.outline {
+  background: var(--c-surface-translucent);
+  border-color: var(--c-rose-outline);
+  color: var(--c-rose-text);
+}
+.mint {
+  background: var(--c-mint-mid);
+  color: var(--c-mint-text);
+}
+.hidden {
+  visibility: hidden;
+}
+.spinner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-block-start-color: transparent;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

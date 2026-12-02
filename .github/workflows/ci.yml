@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t enlune-pwa:ci .
+      - name: Smoke test (container hardening as on the server, routes, headers)
+        run: |
+          docker run -d --name pwa --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges:true -p 8080:8080 enlune-pwa:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          for p in / /sign-in /calendar /me /manifest.webmanifest /sw.js /theme-init.js /robots.txt; do
+            test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$p)" = 200 || { echo "$p failed"; exit 1; }
+          done
+          h=$(curl -sI http://127.0.0.1:8080/me)
+          echo "$h" | grep -qi "content-security-policy: default-src 'self'; script-src 'self'"
+          echo "$h" | grep -qi 'x-robots-tag: noindex'
+          echo "$h" | grep -qi 'cache-control: no-cache'
+          asset=$(curl -s http://127.0.0.1:8080/ | grep -o '/assets/index-[^"]*\.js' | head -1)
+          curl -sI "http://127.0.0.1:8080$asset" | grep -qi 'cache-control: public, max-age=31536000, immutable'
+      - if: failure()
+        run: docker logs pwa || true

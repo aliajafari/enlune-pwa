@@ -1,0 +1,44 @@
+.date {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 15px;
+}
+.title {
+  margin: 2px 0 20px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.card {
+  border-radius: 28px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  padding: 22px 24px;
+  margin-block-end: 16px;
+}
+.lavender {
+  background: var(--c-lavender-soft);
+  border-color: transparent;
+  color: var(--c-lavender-text);
+}
+.cardTitle {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.muted {
+  margin: 0;
+  color: var(--c-muted);
+}
+.lavender .muted {
+  color: inherit;
+}
+.section {
+  margin-block-start: 24px;
+}
+.heading {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+}

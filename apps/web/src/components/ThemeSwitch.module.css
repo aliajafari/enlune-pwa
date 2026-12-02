@@ -1,0 +1,35 @@
+.group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--c-rose-tint);
+  border: 1px solid var(--c-border);
+}
+.option {
+  position: relative;
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--c-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+.selected {
+  color: var(--c-rose-text);
+}
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--c-ink) 10%, transparent);
+}
+.content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
