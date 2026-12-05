@@ -22,6 +22,7 @@ import { usePeriods } from '@/lib/tracking';
 import { DeleteAccountSheet } from './DeleteAccountSheet';
 import { SubscriptionCard } from './SubscriptionCard';
 import { WithdrawConsentSheet } from './WithdrawConsentSheet';
+import { InstallCard } from './InstallCard';
 import { ModeSwitchCard } from '@/routes/workspace/ModeSwitchCard';
 import styles from './me.module.css';
 
@@ -111,6 +112,8 @@ export function MePage() {
       </motion.div>
 
       <ModeSwitchCard />
+
+      <InstallCard />
 
       <motion.section className={styles.section} {...reveal(3)}>
         <h2 className={styles.heading}>Appearance</h2>

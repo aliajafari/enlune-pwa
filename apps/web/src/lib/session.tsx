@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { SessionTokens } from '@enlune/core';
 import { createServices, type Services } from './api';
+import { removeWebPush } from './webPush';
 
 export type AuthStatus = 'restoring' | 'signedIn' | 'signedOut';
 
@@ -52,6 +53,8 @@ export function SessionProvider({
     [svc],
   );
   const signOut = useCallback(async () => {
+    // This browser stops getting the account's notifications.
+    await removeWebPush(svc.api);
     await svc.client.logout();
     queryClient.clear();
     setStatus('signedOut');

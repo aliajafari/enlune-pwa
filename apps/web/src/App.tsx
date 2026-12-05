@@ -26,6 +26,7 @@ import { MePage } from '@/routes/me/MePage';
 import { NotificationsPage } from '@/routes/me/NotificationsPage';
 import { CalendarPage } from '@/routes/calendar/CalendarPage';
 import { TodayPage } from '@/routes/today/TodayPage';
+import { OpenNotificationPage } from '@/routes/notifications/OpenNotificationPage';
 import { UpdatePrompt } from '@/pwa/UpdatePrompt';
 
 export const routes: RouteObject[] = [
@@ -56,6 +57,7 @@ export const routes: RouteObject[] = [
           { path: 'me', element: <MePage /> },
         ],
       },
+      { path: 'open-notification', element: <OpenNotificationPage /> },
       {
         // Pages pushed over the tabs, without the tab bar.
         element: <ScreenLayout />,

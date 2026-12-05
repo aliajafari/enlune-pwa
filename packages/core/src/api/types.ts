@@ -450,16 +450,17 @@ export type NotificationUnreadCount = { unreadCount: number };
 // DELETE /v1/me/push-devices/:installationId on sign-out.
 export type RegisterPushDeviceRequest = {
   installationId: string;
-  platform: 'ios' | 'android';
-  provider: 'expo';
+  platform: 'ios' | 'android' | 'web';
+  /** `webpush`: the token is the browser's PushSubscription as JSON. */
+  provider: 'expo' | 'webpush';
   pushToken: string;
   deviceLabel?: string;
 };
 export type PushDevice = {
   id: string;
   installationId: string;
-  platform: 'ios' | 'android';
-  provider: 'apns' | 'fcm' | 'expo';
+  platform: 'ios' | 'android' | 'web';
+  provider: 'apns' | 'fcm' | 'expo' | 'webpush';
   deviceLabel: string | null;
   active: boolean;
   createdAt: IsoDateTime;

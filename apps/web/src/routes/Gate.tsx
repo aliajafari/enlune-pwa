@@ -2,6 +2,7 @@ import { Navigate, Outlet } from 'react-router';
 import { AuthScreen } from '@/components/AuthScreen';
 import { Button } from '@/components/Button';
 import { Splash } from '@/components/Splash';
+import { PushBridge } from '@/lib/PushBridge';
 import { resolveGate, type ContextState, type RouteGroup } from '@/lib/gate';
 import { useHealthDataConsent, useMeContext } from '@/lib/queries';
 import { useSession } from '@/lib/session';
@@ -51,6 +52,13 @@ export function Gate({ group }: { group: RouteGroup }) {
         </AuthScreen>
       );
     default:
-      return <Outlet />;
+      return group === 'app' ? (
+        <>
+          <PushBridge />
+          <Outlet />
+        </>
+      ) : (
+        <Outlet />
+      );
   }
 }
