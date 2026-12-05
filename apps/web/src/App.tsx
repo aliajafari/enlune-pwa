@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, RouterProvider, type RouteObject } from 'react-router';
 import { AppShell } from '@/components/AppShell';
+import { AppModeProvider } from '@/lib/mode';
 import { SessionProvider } from '@/lib/session';
 import type { Services } from '@/lib/api';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -13,7 +14,9 @@ import { VerifyEmailPage } from '@/routes/auth/VerifyEmailPage';
 import { ConsentPage } from '@/routes/onboarding/ConsentPage';
 import { SetupPage } from '@/routes/onboarding/SetupPage';
 import { TabsLayout } from '@/routes/TabsLayout';
-import { DoctorPage } from '@/routes/pages';
+import { ConsultationPage } from '@/routes/doctor/ConsultationPage';
+import { DoctorProfilePage } from '@/routes/doctor/DoctorProfilePage';
+import { DoctorsPage } from '@/routes/doctor/DoctorsPage';
 import { PartnerPage } from '@/routes/partner/PartnerPage';
 import { ScreenLayout } from '@/routes/ScreenLayout';
 import { HistoryPage } from '@/routes/history/HistoryPage';
@@ -49,7 +52,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <TodayPage /> },
           { path: 'calendar', element: <CalendarPage /> },
           { path: 'partner', element: <PartnerPage /> },
-          { path: 'doctor', element: <DoctorPage /> },
+          { path: 'doctor', element: <DoctorsPage /> },
           { path: 'me', element: <MePage /> },
         ],
       },
@@ -61,6 +64,8 @@ export const routes: RouteObject[] = [
           { path: 'me/devices', element: <DevicesPage /> },
           { path: 'me/notifications', element: <NotificationsPage /> },
           { path: 'history', element: <HistoryPage /> },
+          { path: 'doctors/:id', element: <DoctorProfilePage /> },
+          { path: 'consultation/:id', element: <ConsultationPage /> },
         ],
       },
     ],
@@ -78,7 +83,9 @@ export function Providers({
   return (
     <ThemeProvider>
       <SessionProvider services={services}>
-        <AppShell>{children}</AppShell>
+        <AppModeProvider>
+          <AppShell>{children}</AppShell>
+        </AppModeProvider>
       </SessionProvider>
     </ThemeProvider>
   );

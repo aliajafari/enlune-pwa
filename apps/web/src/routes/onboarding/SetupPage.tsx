@@ -22,6 +22,7 @@ import { FormAlert } from '@/components/FormAlert';
 import { Stepper } from '@/components/pickers/Stepper';
 import { meContextKey } from '@/lib/queries';
 import { useSession } from '@/lib/session';
+import { BackToWorkspace } from '@/routes/workspace/ModeSwitchCard';
 import { BirthDatePicker } from './BirthDatePicker';
 import { LastPeriodField } from './LastPeriodField';
 import s from '@/components/AuthScreen.module.css';
@@ -181,6 +182,7 @@ export function SetupPage() {
           <Button type="submit" loading={isSubmitting}>
             Continue
           </Button>
+          <BackToWorkspace />
         </div>
       </form>
     </AuthScreen>
