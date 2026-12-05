@@ -35,7 +35,7 @@ jobs:
             test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$p)" = 200 || { echo "$p failed"; exit 1; }
           done
           h=$(curl -sI http://127.0.0.1:8080/me)
-          echo "$h" | grep -qi "content-security-policy: default-src 'self'; script-src 'self'"
+          echo "$h" | grep -qi "content-security-policy: default-src 'self'; script-src 'self' https://js.stripe.com"
           echo "$h" | grep -qi 'x-robots-tag: noindex'
           echo "$h" | grep -qi 'cache-control: no-cache'
           asset=$(curl -s http://127.0.0.1:8080/ | grep -o '/assets/index-[^"]*\.js' | head -1)

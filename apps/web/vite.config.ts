@@ -73,6 +73,9 @@ export default defineConfig({
       workbox: {
         // App shell only. API responses carry health data and are never cached.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The checkout (RevenueCat Web Billing, ~1 MB) loads from the network when Plus opens;
+        // it needs the network anyway, so it is not stored on every device.
+        globIgnores: ['**/Purchases.es-*.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         // Push and notification taps (public/push-sw.js).
@@ -81,5 +84,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2022', sourcemap: false },
+  // The checkout chunk is large but loads only when Enlune Plus opens.
+  build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 1100 },
 });
