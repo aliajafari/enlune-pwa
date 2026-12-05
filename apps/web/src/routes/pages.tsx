@@ -1,7 +1,3 @@
-import { Button } from '@/components/Button';
-import { ThemeSwitch } from '@/components/ThemeSwitch';
-import { useMeContext } from '@/lib/queries';
-import { useSession } from '@/lib/session';
 import styles from './pages.module.css';
 
 /** Shown until the screen is built in its step. */
@@ -28,26 +24,3 @@ function Upcoming({
 
 export const PartnerPage = () => <Upcoming title="Partner" step={4} />;
 export const DoctorPage = () => <Upcoming title="Doctor" step={5} />;
-
-export function MePage() {
-  const { signOut } = useSession();
-  const me = useMeContext();
-  return (
-    <>
-      <h1 className={styles.title}>Me</h1>
-      <section className={styles.card}>
-        <p className={styles.cardTitle}>{me.data?.profile.displayName ?? ' '}</p>
-        <p className={styles.muted}>{me.data?.account.email ?? ' '}</p>
-      </section>
-      <section className={styles.section}>
-        <h2 className={styles.heading}>Appearance</h2>
-        <ThemeSwitch />
-      </section>
-      <section className={styles.section}>
-        <Button variant="outline" onClick={() => void signOut()}>
-          Sign out
-        </Button>
-      </section>
-    </>
-  );
-}

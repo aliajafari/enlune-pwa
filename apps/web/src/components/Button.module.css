@@ -37,6 +37,11 @@
   background: var(--c-mint-mid);
   color: var(--c-mint-text);
 }
+.danger {
+  background: var(--c-danger-soft);
+  border-color: var(--c-danger-outline);
+  color: var(--c-danger-text);
+}
 .hidden {
   visibility: hidden;
 }

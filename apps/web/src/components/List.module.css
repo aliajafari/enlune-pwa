@@ -1,0 +1,57 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 0;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.row + .row {
+  border-block-start: 1px solid var(--c-border);
+}
+.row:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--c-rose-tint) 60%, transparent);
+}
+.row:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.label {
+  flex: 1;
+  font-weight: 600;
+}
+.value {
+  color: var(--c-muted);
+  font-size: 15px;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chevron {
+  display: flex;
+  color: var(--c-faint);
+}
+.rose .label {
+  color: var(--c-rose-text);
+  font-weight: 700;
+}
+.danger .label {
+  color: var(--c-danger-text);
+  font-weight: 700;
+}

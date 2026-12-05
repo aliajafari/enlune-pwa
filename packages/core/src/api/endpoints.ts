@@ -117,6 +117,8 @@ export function createEndpoints(client: ApiClient) {
           raw: { data, contentType },
         }),
       removeAvatar: () => client.request<void>('/v1/me/avatar', { method: 'DELETE' }),
+      /** The photo bytes at a profile `avatarUrl` (owner-only, so it is fetched with the token). */
+      avatar: (path: string) => client.request<Blob>(path, { responseType: 'blob' }),
     },
     sessions: {
       list: () => client.request<SessionsResponse>('/v1/auth/sessions'),

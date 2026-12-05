@@ -1,0 +1,142 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 40px;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.cardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.upsell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.upsellTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.upsellBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-block: 14px;
+  border-radius: 20px;
+}
+.rose {
+  background: var(--c-rose-bubble);
+  color: var(--c-rose-text);
+}
+.lavender {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.mint {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+}
+.statValue {
+  font-size: 24px;
+  font-weight: 800;
+}
+.statUnit {
+  font-size: 12px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rowDates {
+  font-weight: 700;
+  font-size: 16px;
+}
+.rowLength {
+  color: var(--c-lavender-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+.rowCurrent {
+  color: var(--c-rose-text);
+}
+.rowPeriod {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--c-border);
+  overflow: hidden;
+}
+.bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 999px;
+}
+.barCycle {
+  background: var(--c-lavender-mid);
+}
+.barCurrent {
+  background: var(--c-rose-tint);
+}
+.barPeriod {
+  background: var(--c-rose-mid);
+}
+.more {
+  align-self: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--c-rose-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

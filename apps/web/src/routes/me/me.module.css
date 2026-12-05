@@ -1,0 +1,229 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.screenBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 20px 40px;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.heroText {
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.sub {
+  margin: 2px 0 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.edit {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-rose-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 28px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.plusCard {
+  background: var(--c-rose-tint);
+  border-color: var(--c-rose-outline);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-rose-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 92px;
+  padding: 10px 4px;
+  border-radius: 20px;
+  text-align: center;
+}
+.rose {
+  background: var(--c-rose-bubble);
+  color: var(--c-rose-text);
+}
+.lavender {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.mint {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.tileLast {
+  background: var(--c-rose-tint);
+}
+.tileLabel {
+  font-weight: 700;
+  font-size: 12px;
+}
+.tileLast .tileLabel,
+.tileLast .tileUnit {
+  color: var(--c-muted);
+}
+.tileValue {
+  font-weight: 800;
+  font-size: 24px;
+}
+.tileDate {
+  margin-block-start: 4px;
+  font-weight: 800;
+  font-size: 17px;
+}
+.tileUnit {
+  font-size: 12px;
+}
+.planTitle {
+  margin: 0;
+  font-weight: 800;
+  font-size: 18px;
+}
+.planDetail {
+  margin: -8px 0 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.planNote {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.heading {
+  margin: 0;
+  margin-inline-start: 6px;
+  color: var(--c-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+.disclaimer {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lead {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.textButton {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.loading {
+  color: var(--c-muted);
+}
+.label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.value {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+.divider {
+  height: 1px;
+  background: var(--c-border);
+}
+.toggles {
+  padding: 4px 18px;
+}
