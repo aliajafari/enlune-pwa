@@ -2,10 +2,12 @@ import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { vi } from 'vitest';
 import {
+  ApiError,
   createApiClient,
   createEndpoints,
   createMemoryStorage,
   type MeContext,
+  type Subscription,
 } from '@enlune/core';
 import { Providers, routes } from '@/App';
 
@@ -30,6 +32,18 @@ export function meContext(overrides: { onboardingCompleted?: boolean; doctor?: b
   } as unknown as MeContext;
 }
 
+export const freePlan: Subscription = {
+  active: false,
+  plan: null,
+  source: null,
+  startedAt: null,
+  expiresAt: null,
+  autoRenew: false,
+  features: [],
+  doctorVisitDiscountPercent: 0,
+  simulationAvailable: false,
+};
+
 export const consentGiven = {
   currentVersion: 'v1',
   acceptedVersion: 'v1',
@@ -42,6 +56,8 @@ export const consentGiven = {
  * Real routes and gate over a fake API. `signedIn` restores a session on start (as the refresh
  * cookie would). Endpoints not passed in `setup` throw, so a test only sees calls it expects.
  */
+export type TestApi = ReturnType<typeof createEndpoints>;
+
 export function renderApp(
   url: string,
   {
@@ -63,6 +79,13 @@ export function renderApp(
     });
   }
   const api = createEndpoints(client);
+  // The cycle screens' data: nothing logged yet, free plan.
+  api.cycle.periods = vi.fn(async () => []);
+  api.cycle.prediction = vi.fn(async () => {
+    throw new ApiError({ status: 404, code: 'not_found', message: 'none' });
+  });
+  api.dailyLogs.calendar = vi.fn(async (from: string, to: string) => ({ from, to, days: [] }));
+  api.subscription.get = vi.fn(async () => ({ ...freePlan }));
   if (signedIn) {
     api.me.context = vi.fn(async () => meContext());
     api.me.healthDataConsent = vi.fn(async () => consentGiven);

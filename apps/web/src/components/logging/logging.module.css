@@ -1,0 +1,254 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.date {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.groupTitle {
+  margin: 0 0 8px;
+  padding: 0;
+  font-weight: 800;
+  font-size: 15px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border-input);
+  background: var(--c-surface);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.chipOn {
+  background: var(--c-rose-tint);
+  border-color: var(--c-rose-strong);
+  color: var(--c-rose-text-deep);
+  font-weight: 700;
+}
+.chipLocked {
+  border-style: dashed;
+  background: var(--c-bg);
+  color: var(--c-muted);
+}
+.moods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.mood {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border-radius: 22px;
+  border: 1px solid var(--c-border-input);
+  background: var(--c-surface);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.moodOn {
+  background: var(--c-rose-tint);
+  border-color: var(--c-rose-strong);
+}
+.moodIcon {
+  display: grid;
+}
+.moodLabel {
+  font-size: 12px;
+  font-weight: 500;
+}
+.moodOn .moodLabel {
+  font-weight: 700;
+  color: var(--c-rose-text-deep);
+}
+.moodBadge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--c-rose-strong);
+  color: var(--c-surface);
+}
+.level {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.levelHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.levelHead .groupTitle {
+  flex: 1;
+  margin: 0;
+}
+.levelValue {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--c-rose-text);
+}
+.levelEmpty {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.clear {
+  border: 0;
+  background: none;
+  padding: 6px 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--c-rose-text);
+  cursor: pointer;
+}
+.track {
+  display: flex;
+  gap: 3px;
+  height: 44px;
+  align-items: center;
+  border-radius: 10px;
+}
+.step {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--c-handle);
+  transition:
+    height 150ms ease,
+    background-color 150ms ease;
+}
+.barOn {
+  background: var(--c-rose-soft);
+}
+.barCurrent {
+  height: 18px;
+  background: var(--c-rose-mid);
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--c-muted);
+}
+.note {
+  min-height: 90px;
+  resize: vertical;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--c-border-input);
+  background: var(--c-surface-translucent);
+  font-size: 16px;
+}
+.private {
+  margin: 0;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.locked {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  background: var(--c-lavender-soft);
+  color: var(--c-ink);
+  text-align: start;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lockedTitle {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--c-lavender-text);
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.levelCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 4px;
+  border-radius: 18px;
+  border: 1px solid var(--c-border-input);
+  background: var(--c-surface);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.levelCardOn {
+  border-color: var(--c-rose-strong);
+  background: var(--c-rose-tint);
+  color: var(--c-rose-text-deep);
+  font-weight: 800;
+}
+.calendarLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--c-rose-text);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.textButton {
+  align-self: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.plusText {
+  margin: 0;
+  color: var(--c-muted);
+  line-height: 1.55;
+}
