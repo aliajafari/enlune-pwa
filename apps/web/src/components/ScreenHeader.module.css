@@ -26,3 +26,9 @@
   font-size: 20px;
   font-weight: 800;
 }
+.bordered {
+  border-block-end: 1px solid var(--c-border);
+}
+.action {
+  margin-inline-start: auto;
+}

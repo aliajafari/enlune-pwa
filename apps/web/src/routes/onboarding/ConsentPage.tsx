@@ -10,6 +10,7 @@ import { LegalLinks } from '@/components/LegalLinks';
 import { LogoMark } from '@/components/LogoMark';
 import { healthDataConsentKey, useHealthDataConsent } from '@/lib/queries';
 import { useSession } from '@/lib/session';
+import { BackToWorkspace } from '@/routes/workspace/ModeSwitchCard';
 import s from '@/components/AuthScreen.module.css';
 import c from './onboarding.module.css';
 
@@ -88,6 +89,7 @@ export function ConsentPage() {
         <button type="button" className={s.textButton} onClick={() => void signOut()}>
           Sign out
         </button>
+        <BackToWorkspace />
       </motion.div>
     </AuthScreen>
   );

@@ -14,3 +14,19 @@
   height: 100%;
   object-fit: cover;
 }
+.rose {
+  background: var(--c-rose-bubble);
+  color: var(--c-rose-text);
+}
+.lavender {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.mint {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.peach {
+  background: var(--c-peach-soft);
+  color: var(--c-peach-text);
+}

@@ -22,6 +22,7 @@ import { usePeriods } from '@/lib/tracking';
 import { DeleteAccountSheet } from './DeleteAccountSheet';
 import { SubscriptionCard } from './SubscriptionCard';
 import { WithdrawConsentSheet } from './WithdrawConsentSheet';
+import { ModeSwitchCard } from '@/routes/workspace/ModeSwitchCard';
 import styles from './me.module.css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -108,6 +109,8 @@ export function MePage() {
       <motion.div {...reveal(2)}>
         <SubscriptionCard />
       </motion.div>
+
+      <ModeSwitchCard />
 
       <motion.section className={styles.section} {...reveal(3)}>
         <h2 className={styles.heading}>Appearance</h2>
