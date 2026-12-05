@@ -1,0 +1,355 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.month {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.todayChip {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--c-rose-outline);
+  background: var(--c-surface);
+  color: var(--c-rose-text);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+.todayChip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Cycle strip */
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bars {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  align-items: center;
+}
+.slot {
+  position: relative;
+  flex: 1;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c-mark-track);
+}
+.marker {
+  position: absolute;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--c-ink);
+}
+.strip-period {
+  background: var(--c-rose-mid);
+}
+.strip-predicted {
+  background: var(--c-rose-bubble);
+}
+.strip-follicular {
+  background: var(--c-border);
+}
+.strip-fertile {
+  background: var(--c-mint-mid);
+}
+.strip-ovulation {
+  background: var(--c-mint-strong);
+}
+.strip-luteal {
+  background: var(--c-lavender-mid);
+}
+.stripLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.stripLabels strong {
+  color: var(--c-ink);
+  font-weight: 800;
+}
+
+/* Grid */
+.gridCard {
+  padding: 12px 4px;
+  border-radius: 28px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.week,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.week {
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.gridClip {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.cell {
+  display: flex;
+  justify-content: center;
+  padding-block: 2px;
+}
+.day {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--c-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.fill {
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  transition: background-color 400ms ease;
+}
+.todayRing,
+.selectedRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--c-ink);
+}
+.selectedRing {
+  border-color: var(--c-rose-strong);
+}
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 2px solid var(--c-rose-strong);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.dayText {
+  position: relative;
+}
+.daySelected .dayText {
+  font-weight: 800;
+}
+.logDot {
+  position: absolute;
+  inset-block-end: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--c-lavender-text);
+}
+.phase-period .fill,
+.swatch.phase-period {
+  background: var(--c-rose-mid);
+}
+.phase-period {
+  color: var(--c-rose-text-deep);
+}
+.phase-predicted .fill,
+.swatch.phase-predicted {
+  background: var(--c-rose-bubble);
+  border: 1.5px dashed var(--c-rose-mid);
+}
+.phase-predicted {
+  color: var(--c-rose-text);
+}
+.phase-fertile .fill,
+.swatch.phase-fertile {
+  background: var(--c-mint-mid);
+}
+.phase-fertile {
+  color: var(--c-mint-text);
+}
+.phase-ovulation .fill,
+.swatch.phase-ovulation {
+  background: var(--c-mint-strong);
+}
+.phase-ovulation {
+  color: var(--c-mint-text-deep);
+}
+.phase-luteal .fill,
+.swatch.phase-luteal {
+  background: var(--c-lavender-soft);
+}
+.phase-luteal {
+  color: var(--c-lavender-text);
+}
+.swatch.phase-follicular {
+  background: var(--c-surface);
+  border-color: var(--c-border);
+}
+
+/* Legend */
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  row-gap: 8px;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 150ms ease;
+}
+.legend .legendOn {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: transform 200ms ease;
+}
+.legendOn .swatch {
+  transform: scale(1.4);
+}
+.swatchToday {
+  border: 2px solid var(--c-ink);
+}
+
+/* Selected day */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 28px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+}
+.badge-period,
+.badge-predicted {
+  background: var(--c-rose-bubble);
+  color: var(--c-rose-text);
+}
+.badge-follicular {
+  background: var(--c-rose-tint);
+  color: var(--c-rose-text-deep);
+  border: 1px solid var(--c-border);
+}
+.badge-fertile {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.badge-ovulation {
+  background: var(--c-mint-mid);
+  color: var(--c-mint-text-deep);
+}
+.badge-luteal {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.cycleDay {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.detailDate {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.detailText {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.detailLine {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

@@ -4,15 +4,6 @@ import { useMeContext } from '@/lib/queries';
 import { useSession } from '@/lib/session';
 import styles from './pages.module.css';
 
-function today() {
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(new Date());
-}
-
 /** Shown until the screen is built in its step. */
 function Upcoming({
   title,
@@ -35,22 +26,6 @@ function Upcoming({
   );
 }
 
-export function TodayPage() {
-  const me = useMeContext();
-  const name = me.data?.profile.displayName;
-  return (
-    <>
-      <p className={styles.date}>{today()}</p>
-      <h1 className={styles.title}>{name ? `Hi, ${name}` : 'Hi'}</h1>
-      <section className={`${styles.card} ${styles.lavender}`}>
-        <p className={styles.cardTitle}>Today, cycle ring and logging</p>
-        <p className={styles.muted}>Coming in step 2.</p>
-      </section>
-    </>
-  );
-}
-
-export const CalendarPage = () => <Upcoming title="Calendar" step={2} />;
 export const PartnerPage = () => <Upcoming title="Partner" step={4} />;
 export const DoctorPage = () => <Upcoming title="Doctor" step={5} />;
 

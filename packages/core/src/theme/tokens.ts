@@ -38,6 +38,8 @@ export type Palette = {
     anxious: string;
     sad: string;
     tear: string;
+    /** Face lines: stays dark on the pastel faces in both themes. */
+    ink: string;
   };
 };
 
@@ -50,6 +52,7 @@ const mood: Palette['mood'] = {
   anxious: '#E2D8F7',
   sad: '#D3E2F4',
   tear: '#8FB4E3',
+  ink: '#2E2A33',
 };
 
 export const palettes: { light: Palette; dark: Palette } = {

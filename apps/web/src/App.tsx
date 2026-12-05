@@ -13,7 +13,9 @@ import { VerifyEmailPage } from '@/routes/auth/VerifyEmailPage';
 import { ConsentPage } from '@/routes/onboarding/ConsentPage';
 import { SetupPage } from '@/routes/onboarding/SetupPage';
 import { TabsLayout } from '@/routes/TabsLayout';
-import { CalendarPage, DoctorPage, MePage, PartnerPage, TodayPage } from '@/routes/pages';
+import { DoctorPage, MePage, PartnerPage } from '@/routes/pages';
+import { CalendarPage } from '@/routes/calendar/CalendarPage';
+import { TodayPage } from '@/routes/today/TodayPage';
 import { UpdatePrompt } from '@/pwa/UpdatePrompt';
 
 export const routes: RouteObject[] = [
