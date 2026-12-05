@@ -22,5 +22,4 @@ function Upcoming({
   );
 }
 
-export const PartnerPage = () => <Upcoming title="Partner" step={4} />;
 export const DoctorPage = () => <Upcoming title="Doctor" step={5} />;
