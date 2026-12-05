@@ -1,0 +1,109 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lead {
+  margin: 0;
+  color: var(--c-ink);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--c-ink);
+  font-size: 15px;
+}
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-rose-tint);
+  color: var(--c-rose-text);
+}
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 18px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.planOn {
+  border-color: var(--c-rose-strong);
+  background: var(--c-rose-tint);
+}
+.plan:focus-visible {
+  outline: 2px solid var(--c-rose-strong);
+  outline-offset: 2px;
+}
+.radio {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-border-input);
+  color: var(--c-surface);
+}
+.planOn .radio {
+  border-color: var(--c-rose-strong);
+  background: var(--c-rose-strong);
+}
+.planText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.planPrice {
+  color: var(--c-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}

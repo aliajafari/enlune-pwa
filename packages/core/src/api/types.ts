@@ -123,8 +123,19 @@ export type SubscriptionPlan = 'monthly' | 'yearly';
 export type Subscription = {
   active: boolean;
   plan: SubscriptionPlan | null;
-  /** test_store: RevenueCat Test Store (development); promotional: granted in RevenueCat. */
-  source: 'simulated' | 'app_store' | 'play_store' | 'test_store' | 'promotional' | 'other' | null;
+  /**
+   * web: RevenueCat Web Billing (bought in the web app); test_store: RevenueCat Test Store
+   * (development); promotional: granted in RevenueCat.
+   */
+  source:
+    | 'simulated'
+    | 'app_store'
+    | 'play_store'
+    | 'web'
+    | 'test_store'
+    | 'promotional'
+    | 'other'
+    | null;
   startedAt: IsoDateTime | null;
   expiresAt: IsoDateTime | null;
   autoRenew: boolean;
@@ -142,6 +153,8 @@ export type Subscription = {
   storeBillingAvailable?: boolean;
   /** True for App Store / Play / Test Store plans: renewal is changed in the store, not cancel. */
   storeManaged?: boolean;
+  /** Public RevenueCat Web Billing key (rcb_...) for the web checkout; null when web can't sell. */
+  webBillingApiKey?: string | null;
 };
 
 // POST | GET /v1/me/consultations/:id/review, GET /v1/doctors/:id/reviews

@@ -6,7 +6,7 @@ import { useReveal } from '@/components/AuthScreen';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { FormAlert } from '@/components/FormAlert';
-import { PlusSheet } from '@/components/logging/PlusSheet';
+import { PlusSheet } from '@/components/plus/PlusSheet';
 import { TextField } from '@/components/TextField';
 import { useMeContext } from '@/lib/queries';
 import { useHasFeature } from '@/lib/tracking';
@@ -78,8 +78,7 @@ export function PartnerPage() {
   );
 }
 
-const PLUS_TEXT =
-  'Inviting a partner and exchanging feelings come with Enlune Plus. Start it in the Enlune app and it works here too, on the same account.';
+const PLUS_TEXT = 'Inviting a partner and exchanging feelings come with Enlune Plus.';
 
 function PlusOnly({ children }: { children: React.ReactNode }) {
   const { has, loading } = useHasFeature('partner');

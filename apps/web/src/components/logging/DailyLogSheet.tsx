@@ -14,7 +14,7 @@ import { Sheet } from '../Sheet';
 import { useDailyLog, useDailyLogMutations, useHasFeature } from '@/lib/tracking';
 import { LevelScale } from './LevelScale';
 import { MoodPicker } from './MoodPicker';
-import { PlusSheet } from './PlusSheet';
+import { PlusSheet } from '../plus/PlusSheet';
 import styles from './logging.module.css';
 
 type Option = { key: string; label: string };
@@ -207,7 +207,11 @@ function DailyLogForm({
           Delete this log
         </Button>
       ) : null}
-      <PlusSheet open={plus} onClose={() => setPlus(false)} />
+      <PlusSheet
+        open={plus}
+        onClose={() => setPlus(false)}
+        text="Every symptom, pain, energy and private notes come with Enlune Plus."
+      />
     </div>
   );
 }

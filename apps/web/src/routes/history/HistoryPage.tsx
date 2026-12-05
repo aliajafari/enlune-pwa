@@ -4,14 +4,13 @@ import { commonErrorMessage, type CycleHistoryEntry, type CycleHistoryStats } fr
 import { useReveal } from '@/components/AuthScreen';
 import { Button } from '@/components/Button';
 import { FormAlert } from '@/components/FormAlert';
-import { PlusSheet } from '@/components/logging/PlusSheet';
+import { PlusSheet } from '@/components/plus/PlusSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useCycleHistory } from '@/lib/account';
 import { barShares, formatDays, formatRange } from './format';
 import styles from './history.module.css';
 
-const PLUS_TEXT =
-  'Enlune Plus shows every cycle you have logged with your averages. Start it in the Enlune app and it works here too, on the same account.';
+const PLUS_TEXT = 'Enlune Plus shows every cycle you have logged with your averages.';
 
 /** Past cycles, newest first. Free: the latest 3. Enlune Plus: all of them with averages. */
 export function HistoryPage() {

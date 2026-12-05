@@ -82,7 +82,7 @@ describe('Today', () => {
     await userEvent.click(await within(sheet).findByRole('checkbox', { name: 'Cramps' }));
     await userEvent.click(within(sheet).getByRole('checkbox', { name: 'Calm' }));
     await userEvent.click(within(sheet).getByRole('checkbox', { name: 'Nausea, Enlune Plus' }));
-    expect(await screen.findByRole('dialog', { name: 'Part of Enlune Plus' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Enlune Plus' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'OK' }));
     await userEvent.click(within(sheet).getByRole('button', { name: 'Save' }));
     await waitFor(() =>
