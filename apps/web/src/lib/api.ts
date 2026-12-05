@@ -15,14 +15,16 @@ export const API_BASE_URL: string = import.meta.env.VITE_API_URL || '/api';
 export type Services = { client: ApiClient; api: Endpoints };
 
 /**
- * Step 0: the session lives in memory only (a reload signs out). Step 1 moves the refresh token
- * into an HttpOnly cookie set by the API, which page script can never read.
+ * The access token lives in memory only. The refresh token is an HttpOnly cookie set by the API
+ * (`__Host-enlune_rt`, same origin, SameSite=Strict) that page script can never read; a reload
+ * restores the session from it.
  */
 export function createServices(onSessionExpired?: () => void): Services {
   const client = createApiClient({
     baseUrl: API_BASE_URL,
     storage: createMemoryStorage(),
     onSessionExpired,
+    cookieSession: true,
   });
   return { client, api: createEndpoints(client) };
 }

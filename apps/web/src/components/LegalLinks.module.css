@@ -1,0 +1,11 @@
+.links {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.links a {
+  color: var(--c-rose-text);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,197 @@
+/* Rolling number */
+.roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+}
+.rollItem {
+  display: block;
+  grid-area: 1 / 1;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.compact {
+  border-radius: 20px;
+}
+.labels {
+  flex: 1;
+  min-width: 0;
+}
+.stepTitle {
+  margin: 0;
+  font-weight: 800;
+  font-size: 16px;
+}
+.stepDescription {
+  margin: 2px 0 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.stepButton {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-border);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.stepButton:disabled {
+  color: var(--c-faint);
+  border-color: var(--c-border);
+  cursor: default;
+}
+.value {
+  min-width: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+}
+.number {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.unit {
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+/* Year wheel */
+.wheel {
+  position: relative;
+  border-radius: 16px;
+}
+.marker {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 32px);
+  width: 64px;
+  border-radius: 16px;
+  border: 2px solid var(--c-rose-strong);
+  background: var(--c-rose-tint);
+  pointer-events: none;
+}
+.wheelRow {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: calc(50% - 32px);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.wheelRow::-webkit-scrollbar {
+  display: none;
+}
+.year {
+  flex: none;
+  width: 64px;
+  height: 52px;
+  scroll-snap-align: center;
+  border: 0;
+  background: transparent;
+  color: var(--c-muted);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    transform 150ms ease;
+}
+.yearOn {
+  color: var(--c-rose-text);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* Month calendar */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.calHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.calMonth {
+  margin: 0;
+  font-weight: 800;
+  font-size: 17px;
+}
+.calNav {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.calNav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.week,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.week {
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.gridClip {
+  overflow: hidden;
+}
+.grid {
+  row-gap: 4px;
+}
+.day {
+  position: relative;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+.day:disabled {
+  color: var(--c-faint);
+  cursor: default;
+}
+.ring {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--c-rose-strong);
+}
+.dayText {
+  position: relative;
+}
+.daySelected .dayText {
+  color: var(--c-surface);
+}

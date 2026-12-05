@@ -1,13 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/Button';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
+import { useMeContext } from '@/lib/queries';
 import { useSession } from '@/lib/session';
 import styles from './pages.module.css';
-
-function useMeContext() {
-  const { api } = useSession();
-  return useQuery({ queryKey: ['me', 'context'], queryFn: () => api.me.context() });
-}
 
 function today() {
   return new Intl.DateTimeFormat('en-US', {

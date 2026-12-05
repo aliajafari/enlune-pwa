@@ -57,3 +57,6 @@ a {
     animation-duration: 0ms !important;
   }
 }
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}

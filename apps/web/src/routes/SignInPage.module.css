@@ -43,14 +43,6 @@
   font-weight: 700;
   text-underline-offset: 3px;
 }
-.alert {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--c-danger-soft);
-  color: var(--c-danger-text);
-  font-size: 14px;
-}
 .footer {
   margin: auto 0 0;
   padding-block-start: 32px;

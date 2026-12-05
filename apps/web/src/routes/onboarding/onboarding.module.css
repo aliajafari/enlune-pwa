@@ -1,0 +1,142 @@
+.consentHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-block-start: 24px;
+}
+.points {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.points li::marker {
+  color: var(--c-rose-text);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+  padding-block-start: 8px;
+}
+.progress span {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--c-border);
+}
+.progress .barOn {
+  background: var(--c-rose-strong);
+}
+.setupForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 28px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.required {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.birth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yearCard {
+  padding: 14px 0 10px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yearTitle {
+  margin: 0;
+  padding-inline: 18px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.age {
+  margin: 2px 0 0;
+  text-align: center;
+  color: var(--c-rose-text);
+  font-weight: 700;
+}
+.dateRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 18px;
+  border: 1.5px solid var(--c-handle);
+  background: var(--c-bg);
+  cursor: pointer;
+  text-align: start;
+  font-size: 16px;
+}
+.dateRowError {
+  border-color: var(--c-danger-outline);
+}
+.dateIcon {
+  color: var(--c-rose-strong);
+  display: grid;
+}
+.dateValue {
+  flex: 1;
+  font-weight: 700;
+}
+.placeholder {
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.dontRemember {
+  align-self: flex-start;
+  font-size: 15px;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.footer {
+  position: sticky;
+  inset-block-end: 0;
+  margin-inline: -24px;
+  padding: 12px 24px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to bottom, transparent, var(--c-bg) 30%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}

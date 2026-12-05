@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, useReducedMotion } from 'motion/react';
-import { Navigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   commonErrorMessage,
   isApiError,
@@ -12,14 +12,23 @@ import {
 } from '@enlune/core';
 import { Blobs, blobLayouts } from '@/components/Blobs';
 import { Button } from '@/components/Button';
+import { FormAlert } from '@/components/FormAlert';
 import { LogoMark } from '@/components/LogoMark';
 import { TextField } from '@/components/TextField';
 import { useSession } from '@/lib/session';
 import styles from './SignInPage.module.css';
 
+const NOTICES: Record<string, string> = {
+  verified: 'Your email is confirmed. Sign in to continue.',
+  'password-reset': 'Your password is updated. Sign in with the new one.',
+};
+
 /** "Welcome" in the design: email + password. */
 export function SignInPage() {
-  const { api, signIn, signedIn } = useSession();
+  const { api, signIn } = useSession();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const notice = NOTICES[params.get('notice') ?? ''];
   const reduce = useReducedMotion();
   const [problem, setProblem] = useState<string | null>(null);
   const {
@@ -32,8 +41,6 @@ export function SignInPage() {
     defaultValues: { email: '', password: '' },
   });
 
-  if (signedIn) return <Navigate to="/" replace />;
-
   const onSubmit = handleSubmit(async (values) => {
     setProblem(null);
     try {
@@ -43,8 +50,10 @@ export function SignInPage() {
       });
       await signIn(session);
     } catch (error) {
-      if (isApiError(error) && error.code === 'email_not_verified') setProblem(messages.unverified);
-      else if (
+      if (isApiError(error) && error.code === 'email_not_verified') {
+        const email = encodeURIComponent(values.email.trim());
+        await navigate(`/check-email?email=${email}&resend=1`);
+      } else if (
         isApiError(error) &&
         (error.code === 'invalid_authentication' || error.code === 'validation_failed')
       )
@@ -89,15 +98,12 @@ export function SignInPage() {
           {...register('password')}
         />
         <div className={styles.forgot}>
-          <a href="/forgot-password" className={styles.link}>
+          <Link to="/forgot-password" className={styles.link}>
             Forgot password?
-          </a>
+          </Link>
         </div>
-        {problem ? (
-          <p role="alert" className={styles.alert}>
-            {problem}
-          </p>
-        ) : null}
+        {notice && !problem ? <FormAlert tone="success" message={notice} /> : null}
+        {problem ? <FormAlert message={problem} /> : null}
         <Button type="submit" loading={isSubmitting}>
           Sign in
         </Button>
@@ -105,9 +111,9 @@ export function SignInPage() {
 
       <motion.p className={styles.footer} {...reveal(2)}>
         New here?{' '}
-        <a href="/sign-up" className={styles.link}>
+        <Link to="/sign-up" className={styles.link}>
           Create an account
-        </a>
+        </Link>
       </motion.p>
     </main>
   );

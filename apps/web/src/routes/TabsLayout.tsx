@@ -1,15 +1,12 @@
-import { Navigate, Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
 import { TabBar } from '@/components/TabBar';
-import { useSession } from '@/lib/session';
 import styles from './TabsLayout.module.css';
 
-/** Signed-in area: the tab content fades and lifts in on every switch, tab bar below. */
+/** Signed-in area (behind the gate): the tab content fades and lifts in on every switch, tab bar below. */
 export function TabsLayout() {
-  const { signedIn } = useSession();
   const location = useLocation();
   const reduce = useReducedMotion();
-  if (!signedIn) return <Navigate to="/sign-in" replace />;
   return (
     <>
       {/* A new key per tab remounts the content, so each switch plays the entrance. */}

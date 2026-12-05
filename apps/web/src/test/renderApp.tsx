@@ -1,0 +1,78 @@
+import { render } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { vi } from 'vitest';
+import {
+  createApiClient,
+  createEndpoints,
+  createMemoryStorage,
+  type MeContext,
+} from '@enlune/core';
+import { Providers, routes } from '@/App';
+
+export const tokens = {
+  session: { id: 's1', expiresAt: '2030-01-01T00:00:00Z' },
+  accessToken: 'access',
+  accessTokenExpiresAt: '2030-01-01T00:00:00Z',
+  refreshTokenExpiresAt: '2030-01-01T00:00:00Z',
+};
+
+export function meContext(overrides: { onboardingCompleted?: boolean; doctor?: boolean } = {}) {
+  return {
+    account: {
+      id: 'a1',
+      authenticated: true,
+      active: true,
+      status: 'active',
+      email: 'mina@example.com',
+    },
+    profile: { displayName: 'Mina', onboardingCompleted: overrides.onboardingCompleted ?? true },
+    doctor: { canEnterDoctorExperience: overrides.doctor ?? false },
+  } as unknown as MeContext;
+}
+
+export const consentGiven = {
+  currentVersion: 'v1',
+  acceptedVersion: 'v1',
+  acceptedAt: '2026-01-01T00:00:00Z',
+  withdrawnAt: null,
+  required: false,
+};
+
+/**
+ * Real routes and gate over a fake API. `signedIn` restores a session on start (as the refresh
+ * cookie would). Endpoints not passed in `setup` throw, so a test only sees calls it expects.
+ */
+export function renderApp(
+  url: string,
+  {
+    signedIn = false,
+    setup,
+  }: { signedIn?: boolean; setup?: (api: ReturnType<typeof createEndpoints>) => void } = {},
+) {
+  const client = createApiClient({
+    baseUrl: '/api',
+    storage: createMemoryStorage(),
+    fetch: vi.fn(async () => {
+      throw new Error('Unexpected network call in a test');
+    }) as unknown as typeof fetch,
+  });
+  if (signedIn) {
+    client.restoreSession = vi.fn(async () => {
+      await client.setSession(tokens);
+      return true;
+    });
+  }
+  const api = createEndpoints(client);
+  if (signedIn) {
+    api.me.context = vi.fn(async () => meContext());
+    api.me.healthDataConsent = vi.fn(async () => consentGiven);
+  }
+  setup?.(api);
+  const router = createMemoryRouter(routes, { initialEntries: [url] });
+  render(
+    <Providers services={{ client, api }}>
+      <RouterProvider router={router} />
+    </Providers>,
+  );
+  return { api, client, router };
+}
