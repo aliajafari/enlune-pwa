@@ -190,3 +190,58 @@ describe('api client', () => {
     expect(client.hasAccessToken()).toBe(false);
   });
 });
+
+describe('api client in cookie mode (web app)', () => {
+  function cookieSetup(handler: Handler) {
+    const storage = createMemoryStorage(null);
+    const fetchMock = vi.fn((url: string, init: RequestInit) =>
+      Promise.resolve(handler(url, init)),
+    );
+    const client = createApiClient({
+      baseUrl: '/api',
+      storage,
+      fetch: fetchMock as unknown as typeof fetch,
+      cookieSession: true,
+    });
+    return { client, storage, fetchMock };
+  }
+  const { refreshToken: _omit, ...webTokens } = tokens(2);
+  void _omit;
+
+  it('marks every request as the web client and sends cookies', async () => {
+    const { client, fetchMock } = cookieSetup(() => json(200, {}));
+    await client.request('/v1/auth/login', { method: 'POST', body: {}, auth: false });
+    const [, init] = fetchMock.mock.calls[0]!;
+    expect((init.headers as Record<string, string>)['X-Enlune-Client']).toBe('web');
+    expect(init.credentials).toBe('same-origin');
+  });
+
+  it('restores the session from the cookie with an empty refresh body', async () => {
+    const { client, fetchMock, storage } = cookieSetup((url) =>
+      url.endsWith('/v1/auth/refresh') ? json(201, webTokens) : json(200, { ok: true }),
+    );
+    await expect(client.restoreSession()).resolves.toBe(true);
+    const [, init] = fetchMock.mock.calls[0]!;
+    expect(init.body).toBe('{}');
+    expect(client.hasAccessToken()).toBe(true);
+    await expect(storage.get()).resolves.toBeNull();
+  });
+
+  it('reports no session when the API has no cookie', async () => {
+    const { client } = cookieSetup(() =>
+      json(400, { error: { code: 'validation_failed', message: 'refreshToken required' } }),
+    );
+    await expect(client.restoreSession()).resolves.toBe(false);
+    expect(client.hasAccessToken()).toBe(false);
+  });
+
+  it('logs out through the cookie', async () => {
+    const { client, fetchMock } = cookieSetup(() => new Response(null, { status: 204 }));
+    await client.setSession(webTokens);
+    await client.logout();
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('/api/v1/auth/logout');
+    expect(init.body).toBe('{}');
+    expect(client.hasAccessToken()).toBe(false);
+  });
+});

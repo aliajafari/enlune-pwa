@@ -1,0 +1,19 @@
+.alert {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.message {
+  margin: 0;
+}
+.error {
+  background: var(--c-danger-soft);
+  color: var(--c-danger-text);
+}
+.success {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}

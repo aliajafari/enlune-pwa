@@ -28,12 +28,17 @@ export type ApiClientOptions = {
   fetch?: typeof fetch;
   /** Called when the session ends without the user asking (refresh rejected). */
   onSessionExpired?: () => void;
+  /**
+   * Web app: the API keeps the refresh token in an HttpOnly cookie (sent because of the
+   * `X-Enlune-Client: web` header) and leaves it out of response bodies. `storage` is not used.
+   */
+  cookieSession?: boolean;
 };
 
 export type ApiClient = {
   request<T>(path: string, options?: RequestOptions): Promise<T>;
   /** Stores tokens from login/register/oauth/refresh. */
-  setSession(tokens: SessionTokens): Promise<void>;
+  setSession(tokens: Pick<SessionTokens, 'accessToken'> & { refreshToken?: string }): Promise<void>;
   /** Restores a session from the stored refresh token. Returns false when there is none. */
   restoreSession(): Promise<boolean>;
   /** Single-flight refresh; concurrent callers share one POST /v1/auth/refresh. */
@@ -51,6 +56,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   const baseUrl = options.baseUrl.replace(/\/+$/, '');
   const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
   const { storage } = options;
+  const cookie = options.cookieSession === true;
 
   let accessToken: string | null = null;
   let refreshInFlight: Promise<string> | null = null;
@@ -64,6 +70,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     if (raw) headers['Content-Type'] = raw.contentType;
     else if (body !== undefined) headers['Content-Type'] = 'application/json';
     if (token) headers.Authorization = `Bearer ${token}`;
+    if (cookie) headers['X-Enlune-Client'] = 'web';
 
     let response: Response;
     try {
@@ -71,6 +78,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         method,
         headers,
         body: raw ? raw.data : body === undefined ? undefined : JSON.stringify(body),
+        ...(cookie ? { credentials: 'same-origin' as const } : {}),
       });
     } catch (cause) {
       throw networkError(cause);
@@ -89,14 +97,21 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     return parsed as T;
   }
 
-  async function setSession(tokens: SessionTokens) {
+  async function setSession(
+    tokens: Pick<SessionTokens, 'accessToken'> & { refreshToken?: string },
+  ) {
     accessToken = tokens.accessToken;
-    await storage.set(tokens.refreshToken);
+    if (!cookie && tokens.refreshToken) await storage.set(tokens.refreshToken);
   }
 
   async function clearSession() {
     accessToken = null;
-    await storage.clear();
+    if (!cookie) await storage.clear();
+  }
+
+  /** The refresh token to send in a body: the cookie carries it in cookie mode. */
+  async function bodyToken(): Promise<string | null> {
+    return cookie ? null : storage.get();
   }
 
   async function expire() {
@@ -105,15 +120,15 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   }
 
   async function doRefresh(): Promise<string> {
-    const refreshToken = await storage.get();
-    if (!refreshToken) {
+    const refreshToken = await bodyToken();
+    if (!cookie && !refreshToken) {
       accessToken = null;
       throw new ApiError({ status: 401, code: 'unauthorized', message: 'No session' });
     }
     try {
       const tokens = await send<RefreshResponse>(
         '/v1/auth/refresh',
-        { method: 'POST', body: { refreshToken } },
+        { method: 'POST', body: refreshToken ? { refreshToken } : {} },
         null,
       );
       await setSession(tokens);
@@ -148,8 +163,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   }
 
   async function restoreSession(): Promise<boolean> {
-    const stored = await storage.get();
-    if (!stored) return false;
+    if (!cookie && !(await storage.get())) return false;
     try {
       await refresh();
       return true;
@@ -160,10 +174,14 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   }
 
   async function logout() {
-    const refreshToken = await storage.get();
-    if (refreshToken) {
+    const refreshToken = await bodyToken();
+    if (cookie || refreshToken) {
       try {
-        await send('/v1/auth/logout', { method: 'POST', body: { refreshToken } }, null);
+        await send(
+          '/v1/auth/logout',
+          { method: 'POST', body: refreshToken ? { refreshToken } : {} },
+          null,
+        );
       } catch {
         // Logout is best effort: the local session is cleared regardless.
       }

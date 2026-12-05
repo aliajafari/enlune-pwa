@@ -1,0 +1,38 @@
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-block-start: 1px;
+  border-radius: 8px;
+  border: 1.5px solid var(--c-border-input);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.on {
+  background: var(--c-rose-strong);
+  border-color: var(--c-rose-strong);
+  color: var(--c-surface);
+}
+.invalid {
+  border-color: var(--c-danger-outline);
+}
+.tick {
+  display: grid;
+}
+.text {
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}

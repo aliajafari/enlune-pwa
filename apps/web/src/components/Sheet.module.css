@@ -1,0 +1,40 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--c-scrim);
+}
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--c-surface);
+  border-start-start-radius: 28px;
+  border-start-end-radius: 28px;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  outline: none;
+}
+.handle {
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--c-handle);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}

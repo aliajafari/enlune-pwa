@@ -1,0 +1,129 @@
+.screen {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  isolation: isolate;
+}
+.screen > :not([data-testid='blobs']) {
+  position: relative;
+  z-index: 1;
+}
+.centered {
+  align-items: center;
+  text-align: center;
+  padding-block-start: 64px;
+}
+.back {
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: -10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.link {
+  color: var(--c-rose-text);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+}
+.textButton {
+  align-self: center;
+  color: var(--c-rose-text);
+  font-weight: 700;
+  font-size: 16px;
+  background: none;
+  border: 0;
+  padding: 12px;
+  cursor: pointer;
+}
+.textButton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.spacer {
+  flex: 1;
+}
+.footer {
+  margin: 0;
+  text-align: center;
+  color: var(--c-muted);
+}
+.icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  color: var(--c-rose-strong);
+  display: grid;
+  place-items: center;
+}
+.body {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.strong {
+  color: var(--c-ink);
+  font-weight: 800;
+}
+.stretch {
+  align-self: stretch;
+}
+.hint {
+  margin: -8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-muted);
+}
+.hintOk {
+  color: var(--c-mint-text);
+}
+.error {
+  margin: 0;
+  color: var(--c-danger-text);
+  font-size: 13px;
+}
+.strongRose {
+  color: var(--c-rose-text);
+  font-weight: 800;
+}
+.indented {
+  padding-inline-start: 36px;
+  padding-block-start: 6px;
+}
