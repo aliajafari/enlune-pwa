@@ -17,6 +17,8 @@ export type RequestOptions = {
   auth?: boolean;
   /** Raw bytes instead of a JSON body (avatar upload). */
   raw?: { data: Blob; contentType: string };
+  /** `blob`: return the body as a Blob (the web app's owner-only avatar image). */
+  responseType?: 'json' | 'blob';
 };
 
 /** An authenticated image: absolute URL plus the Bearer header. */
@@ -63,7 +65,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
 
   async function send<T>(
     path: string,
-    { method = 'GET', body, raw }: RequestOptions,
+    { method = 'GET', body, raw, responseType = 'json' }: RequestOptions,
     token: string | null,
   ): Promise<T> {
     const headers: Record<string, string> = { Accept: 'application/json' };
@@ -84,6 +86,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       throw networkError(cause);
     }
 
+    if (responseType === 'blob' && response.ok) return (await response.blob()) as T;
     const text = response.status === 204 ? '' : await response.text();
     let parsed: unknown = undefined;
     if (text) {

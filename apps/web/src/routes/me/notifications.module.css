@@ -1,0 +1,33 @@
+.time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+}
+.label {
+  font-weight: 700;
+  font-size: 17px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.value {
+  min-width: 84px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--c-rose-tint);
+  color: var(--c-rose-text);
+  cursor: pointer;
+}

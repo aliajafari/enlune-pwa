@@ -60,3 +60,10 @@ a {
 [dir='rtl'] .flip-rtl {
   transform: scaleX(-1);
 }
+/* Physical X motion is multiplied by this so it mirrors in right-to-left builds. */
+:root {
+  --dir-sign: 1;
+}
+[dir='rtl'] {
+  --dir-sign: -1;
+}

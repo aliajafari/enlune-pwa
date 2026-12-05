@@ -13,7 +13,13 @@ import { VerifyEmailPage } from '@/routes/auth/VerifyEmailPage';
 import { ConsentPage } from '@/routes/onboarding/ConsentPage';
 import { SetupPage } from '@/routes/onboarding/SetupPage';
 import { TabsLayout } from '@/routes/TabsLayout';
-import { DoctorPage, MePage, PartnerPage } from '@/routes/pages';
+import { DoctorPage, PartnerPage } from '@/routes/pages';
+import { ScreenLayout } from '@/routes/ScreenLayout';
+import { HistoryPage } from '@/routes/history/HistoryPage';
+import { DevicesPage } from '@/routes/me/DevicesPage';
+import { EditProfilePage } from '@/routes/me/EditProfilePage';
+import { MePage } from '@/routes/me/MePage';
+import { NotificationsPage } from '@/routes/me/NotificationsPage';
 import { CalendarPage } from '@/routes/calendar/CalendarPage';
 import { TodayPage } from '@/routes/today/TodayPage';
 import { UpdatePrompt } from '@/pwa/UpdatePrompt';
@@ -44,6 +50,16 @@ export const routes: RouteObject[] = [
           { path: 'partner', element: <PartnerPage /> },
           { path: 'doctor', element: <DoctorPage /> },
           { path: 'me', element: <MePage /> },
+        ],
+      },
+      {
+        // Pages pushed over the tabs, without the tab bar.
+        element: <ScreenLayout />,
+        children: [
+          { path: 'me/edit', element: <EditProfilePage /> },
+          { path: 'me/devices', element: <DevicesPage /> },
+          { path: 'me/notifications', element: <NotificationsPage /> },
+          { path: 'history', element: <HistoryPage /> },
         ],
       },
     ],

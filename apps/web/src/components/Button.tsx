@@ -4,7 +4,7 @@ import styles from './Button.module.css';
 
 type Props = {
   children: React.ReactNode;
-  variant?: 'primary' | 'outline' | 'mint';
+  variant?: 'primary' | 'outline' | 'mint' | 'danger';
   type?: 'button' | 'submit';
   loading?: boolean;
   disabled?: boolean;
