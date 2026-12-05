@@ -35,7 +35,7 @@ describe('Notification taps', () => {
           nextCursor: null,
         }));
         api.notifications.markRead = vi.fn(async () => ({ read: true as const }));
-        api.consultations.get = vi.fn(() => new Promise(() => {}));
+        api.consultations.get = vi.fn(() => new Promise<never>(() => {}));
       },
     });
     await waitFor(() => expect(router.state.location.pathname).toBe('/consultation/c1'));
@@ -89,9 +89,9 @@ describe('Install card', () => {
     renderApp('/me', {
       signedIn: true,
       setup: (api) => {
-        api.me.profile = vi.fn(() => new Promise(() => {}));
-        api.notifications.preferences = vi.fn(() => new Promise(() => {}));
-        api.sessions.list = vi.fn(() => new Promise(() => {}));
+        api.me.profile = vi.fn(() => new Promise<never>(() => {}));
+        api.notifications.preferences = vi.fn(() => new Promise<never>(() => {}));
+        api.sessions.list = vi.fn(() => new Promise<never>(() => {}));
       },
     });
     const card = await screen.findByRole('region', { name: 'Install Enlune' });
@@ -104,9 +104,9 @@ describe('Install card', () => {
     renderApp('/me', {
       signedIn: true,
       setup: (api) => {
-        api.me.profile = vi.fn(() => new Promise(() => {}));
-        api.notifications.preferences = vi.fn(() => new Promise(() => {}));
-        api.sessions.list = vi.fn(() => new Promise(() => {}));
+        api.me.profile = vi.fn(() => new Promise<never>(() => {}));
+        api.notifications.preferences = vi.fn(() => new Promise<never>(() => {}));
+        api.sessions.list = vi.fn(() => new Promise<never>(() => {}));
       },
     });
     expect(await screen.findByRole('heading', { name: 'Mina' })).toBeInTheDocument();
