@@ -6,6 +6,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Toggle } from '@/components/Toggle';
 import { useNotificationPreferences, useUpdateNotificationPreferences } from '@/lib/account';
 import { formatClock, shiftTime } from './format';
+import { BrowserPushCard } from './BrowserPushCard';
 import styles from './me.module.css';
 import n from './notifications.module.css';
 
@@ -24,10 +25,8 @@ export function NotificationsPage() {
     <>
       <ScreenHeader title="Notifications" />
       <div className={styles.screenBody}>
-        <p className={styles.lead}>
-          These settings apply wherever you use Enlune. Notifications in this browser come in a
-          later update; for now they reach the Enlune app on your phone.
-        </p>
+        <BrowserPushCard />
+        <p className={styles.lead}>These settings apply wherever you use Enlune.</p>
         {update.isError ? <FormAlert message={commonErrorMessage(update.error)} /> : null}
         {prefs.isError ? (
           <>

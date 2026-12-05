@@ -150,6 +150,8 @@ export function createEndpoints(client: ApiClient) {
       markAllRead: () => post<{ read: true }>('/v1/me/notifications/read-all', undefined, true),
       registerDevice: (body: RegisterPushDeviceRequest) =>
         post<PushDevice>('/v1/me/push-devices', body, true),
+      /** VAPID public key for web push; 404 ApiError while web push is off on the server. */
+      webPushKey: () => client.request<{ publicKey: string }>('/v1/me/push-devices/web-push-key'),
       removeDevice: (installationId: string) =>
         client.request<void>(`/v1/me/push-devices/${enc(installationId)}`, { method: 'DELETE' }),
     },

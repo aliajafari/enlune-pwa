@@ -33,7 +33,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/*.svg', 'icons/*.png', 'theme-init.js'],
+      includeAssets: ['icons/*.svg', 'icons/*.png', 'theme-init.js', 'push-sw.js'],
       manifest: {
         id: '/',
         name: 'Enlune',
@@ -44,6 +44,19 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
+        categories: ['health', 'lifestyle', 'medical'],
+        shortcuts: [
+          {
+            name: 'Calendar',
+            url: '/calendar',
+            icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
+          },
+          {
+            name: 'Doctor',
+            url: '/doctor',
+            icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
+          },
+        ],
         background_color: '#FFF9FA',
         theme_color: '#FFF9FA',
         icons: [
@@ -62,6 +75,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
+        // Push and notification taps (public/push-sw.js).
+        importScripts: ['/push-sw.js'],
         runtimeCaching: [],
       },
     }),
