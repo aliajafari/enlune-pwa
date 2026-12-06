@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { CloseIcon } from '@/components/icons';
 import styles from './UpdatePrompt.module.css';
 
 type Updater = (reload?: boolean) => Promise<void>;
@@ -10,6 +11,7 @@ type Updater = (reload?: boolean) => Promise<void>;
  */
 export function UpdatePrompt() {
   const [update, setUpdate] = useState<Updater | null>(null);
+  const [dismissed, setDismissed] = useState(false);
   const [offline, setOffline] = useState(
     () => typeof navigator !== 'undefined' && !navigator.onLine,
   );
@@ -51,7 +53,7 @@ export function UpdatePrompt() {
             You are offline. Your data needs a connection.
           </motion.div>
         ) : null}
-        {update ? (
+        {update && !dismissed ? (
           <motion.div
             key="update"
             className={styles.banner}
@@ -59,9 +61,18 @@ export function UpdatePrompt() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
           >
-            A new version of Enlune is ready.
+            <span className={styles.text}>A new version of Enlune is ready.</span>
             <button type="button" className={styles.action} onClick={() => void update(true)}>
               Reload
+            </button>
+            {/* Later is fine: the new version also loads the next time Enlune opens. */}
+            <button
+              type="button"
+              className={styles.close}
+              aria-label="Close"
+              onClick={() => setDismissed(true)}
+            >
+              <CloseIcon size={18} />
             </button>
           </motion.div>
         ) : null}

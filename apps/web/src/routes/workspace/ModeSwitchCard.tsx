@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { DoctorIcon, MeIcon } from '@/components/icons';
 import { useAppMode, type AppMode } from '@/lib/mode';
+import { scrollAppToTop } from '@/components/AppShell';
 import styles from './workspace.module.css';
 
 export const MODE_OPTIONS: Record<
@@ -42,7 +43,7 @@ export function ModeSwitchCard() {
               className={`${styles.segment} ${selected ? styles.segmentOn : ''}`}
               onClick={() => {
                 if (!selected) {
-                  window.scrollTo({ top: 0 });
+                  scrollAppToTop();
                   setMode(option);
                 }
               }}

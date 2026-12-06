@@ -1,5 +1,6 @@
 .page {
   min-height: 100%;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   background: var(--c-bg);
@@ -16,14 +17,19 @@
 }
 @media (min-width: 640px) {
   .page {
+    height: 100dvh;
     padding-block: 24px;
     background: color-mix(in srgb, var(--c-bg) 70%, var(--c-rose-tint));
   }
+  /* Same height on every screen: the card fills the window and its content scrolls inside it,
+     so the tab bar always sits on the card's bottom edge. */
   .column {
-    min-height: calc(100dvh - 48px);
+    height: 100%;
+    min-height: 0;
     border-radius: 32px;
     border: 1px solid var(--c-border);
     box-shadow: 0 20px 60px color-mix(in srgb, var(--c-ink) 8%, transparent);
-    overflow: clip;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
   }
 }
