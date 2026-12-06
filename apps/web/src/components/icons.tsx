@@ -82,6 +82,11 @@ export const ChevronForwardIcon = (p: IconProps) => (
     <path d="m9 18 6-6-6-6" />
   </Base>
 );
+export const CloseIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </Base>
+);
 export const CheckIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M20 6 9 17l-5-5" />
