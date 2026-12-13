@@ -1,0 +1,48 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 40px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 15px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.category {
+  color: var(--c-lavender-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.question {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.answer {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}

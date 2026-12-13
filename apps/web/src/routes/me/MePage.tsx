@@ -124,6 +124,7 @@ export function MePage() {
         <h2 className={styles.heading}>Your cycle</h2>
         <ListGroup>
           <ListRow label="Cycle history" onClick={go('/history')} />
+          <ListRow label="Suggestions for today" onClick={go('/recommendations')} />
           <ListRow
             label="Time zone"
             value={profile?.timezone ?? undefined}
@@ -168,6 +169,14 @@ export function MePage() {
           <ListRow label="Withdraw health-data consent" onClick={() => setWithdrawOpen(true)} />
         </ListGroup>
         {exporter.isError ? <FormAlert message="Couldn't prepare your data. Try again." /> : null}
+      </motion.section>
+
+      <motion.section className={styles.section} {...reveal(5)}>
+        <h2 className={styles.heading}>Help</h2>
+        <ListGroup>
+          <ListRow label="Ask the FAQ bot" onClick={go('/faq')} />
+          <ListRow label="Notifications inbox" onClick={go('/inbox')} />
+        </ListGroup>
       </motion.section>
 
       <motion.section className={styles.section} {...reveal(5)}>

@@ -1,0 +1,60 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 40px;
+}
+.intro {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mint {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.lavender {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.text {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}

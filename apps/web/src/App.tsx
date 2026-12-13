@@ -27,6 +27,9 @@ import { NotificationsPage } from '@/routes/me/NotificationsPage';
 import { CalendarPage } from '@/routes/calendar/CalendarPage';
 import { TodayPage } from '@/routes/today/TodayPage';
 import { OpenNotificationPage } from '@/routes/notifications/OpenNotificationPage';
+import { InboxPage } from '@/routes/inbox/InboxPage';
+import { FaqPage } from '@/routes/faq/FaqPage';
+import { RecommendationsPage } from '@/routes/recommendations/RecommendationsPage';
 import { UpdatePrompt } from '@/pwa/UpdatePrompt';
 
 export const routes: RouteObject[] = [
@@ -66,6 +69,9 @@ export const routes: RouteObject[] = [
           { path: 'me/devices', element: <DevicesPage /> },
           { path: 'me/notifications', element: <NotificationsPage /> },
           { path: 'history', element: <HistoryPage /> },
+          { path: 'inbox', element: <InboxPage /> },
+          { path: 'faq', element: <FaqPage /> },
+          { path: 'recommendations', element: <RecommendationsPage /> },
           { path: 'doctors/:id', element: <DoctorProfilePage /> },
           { path: 'consultation/:id', element: <ConsultationPage /> },
         ],

@@ -89,6 +89,7 @@ export function renderApp(
   if (signedIn) {
     api.me.context = vi.fn(async () => meContext());
     api.me.healthDataConsent = vi.fn(async () => consentGiven);
+    api.notifications.unreadCount = vi.fn(async () => ({ unreadCount: 0 }));
   }
   setup?.(api);
   const router = createMemoryRouter(routes, { initialEntries: [url] });

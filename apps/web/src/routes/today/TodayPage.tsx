@@ -18,6 +18,7 @@ import { LogPeriodSheet } from '@/components/logging/LogPeriodSheet';
 import { useMeContext } from '@/lib/queries';
 import { useCalendarSummary, usePhaseData } from '@/lib/tracking';
 import { CycleRing, RING_COLORS } from './CycleRing';
+import { BellButton } from '../inbox/BellButton';
 import { ForToday } from './ForToday';
 import styles from './today.module.css';
 
@@ -64,9 +65,12 @@ export function TodayPage() {
 
   return (
     <div className={styles.page}>
-      <motion.header {...reveal(0)}>
-        <p className={styles.date}>{formatLongDate(today)}</p>
-        <h1 className={styles.title}>{name ? `Hi, ${name}` : 'Today'}</h1>
+      <motion.header className={styles.top} {...reveal(0)}>
+        <div>
+          <p className={styles.date}>{formatLongDate(today)}</p>
+          <h1 className={styles.title}>{name ? `Hi, ${name}` : 'Today'}</h1>
+        </div>
+        <BellButton />
       </motion.header>
 
       {data.isError ? (
@@ -149,7 +153,7 @@ export function TodayPage() {
 
       {status.phase ? (
         <motion.div {...reveal(4)}>
-          <ForToday phase={status.phase} />
+          <ForToday phase={status.phase} onMore={() => void navigate('/recommendations')} />
         </motion.div>
       ) : null}
 

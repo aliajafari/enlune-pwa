@@ -3,6 +3,12 @@
   flex-direction: column;
   gap: 18px;
 }
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 .date {
   margin: 0;
   color: var(--c-muted);
@@ -206,4 +212,20 @@
   font-size: 13px;
   color: var(--c-muted);
   line-height: 1.4;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-rose-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
