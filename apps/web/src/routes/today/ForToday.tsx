@@ -1,4 +1,5 @@
 import { PHASE_LABEL, type Phase } from '@enlune/core';
+import { ChevronForwardIcon } from '@/components/icons';
 import styles from './today.module.css';
 
 type Tip = { kind: 'Lifestyle' | 'Meal'; title: string; detail: string };
@@ -37,7 +38,7 @@ export const PHASE_TIPS: Record<Phase, [Tip, Tip]> = {
 };
 
 /** "For today": two tips for the current phase. */
-export function ForToday({ phase }: { phase: Phase }) {
+export function ForToday({ phase, onMore }: { phase: Phase; onMore?: () => void }) {
   return (
     <section className={styles.forToday} aria-labelledby="for-today">
       <div className={styles.forHead}>
@@ -58,6 +59,14 @@ export function ForToday({ phase }: { phase: Phase }) {
           </article>
         ))}
       </div>
+      {onMore ? (
+        <button type="button" className={styles.more} onClick={onMore}>
+          More suggestions for today
+          <span className="flip-rtl">
+            <ChevronForwardIcon size={16} />
+          </span>
+        </button>
+      ) : null}
     </section>
   );
 }

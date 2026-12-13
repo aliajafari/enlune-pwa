@@ -1,0 +1,130 @@
+.bell {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.badge {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-rose-soft);
+  color: var(--c-rose-text-deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 20px 40px;
+}
+.markAll {
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  background: none;
+  color: var(--c-rose-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.empty {
+  margin: 48px 0 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.row:active {
+  transform: scale(0.98);
+}
+.rowUnread {
+  border-color: var(--c-rose-mid);
+}
+.mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+}
+.markRose {
+  background: var(--c-rose-bubble);
+  color: var(--c-rose-text);
+}
+.markMint {
+  background: var(--c-mint-soft);
+  color: var(--c-mint-text);
+}
+.markLavender {
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.rowText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.titleUnread {
+  font-weight: 700;
+}
+.time {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-rose-strong);
+}

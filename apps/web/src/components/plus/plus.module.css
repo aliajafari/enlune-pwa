@@ -107,3 +107,42 @@
   line-height: 1.5;
   text-align: center;
 }
+
+/* PlusGate: a Plus-only page seen on the free plan. */
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 40px;
+}
+.gateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--c-lavender-soft);
+  color: var(--c-lavender-text);
+}
+.gateBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.gateTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.gateBody {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.gateNote {
+  margin: 0;
+  color: var(--c-muted);
+}
